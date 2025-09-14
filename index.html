@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <title>ALL-LIVE TRANSLATE</title>
+  </head>
+  <body>
+    <div id="navbar">
+      <nav aria-label="Main navigation" id="main-nav">
+        <h1 class="main-title animate-in" id="navbar-title">Azeem</h1>
+        <button
+          id="menu-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          style="
+            background: none;
+            border: none;
+            outline: none;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            cursor: pointer;
+          "
+        >
+          <span style="font-size: 2.2rem; color: #ffd700">&#9776;</span>
+        </button>
+        <!-- Dropdown menu rendered at end of nav for proper overlay -->
+      </nav>
+      <ul
+        id="mobile-nav-dropdown"
+        style="
+          display: none;
+          position: fixed;
+          top: 60px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: auto;
+          min-width: 220px;
+          background: rgba(17, 17, 17, 0.98);
+          border-radius: 12px;
+          box-shadow: 0 0 18px #00f2fe33;
+          z-index: 9999;
+          padding: 8px 12px;
+          font-size: 16px;
+          display: flex;
+          flex-direction: row;
+          gap: 12px;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#translator">Translator</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </div>
+    <header id="hero">
+      <h2 class="hero-title" style="padding-top: 2rem">
+        Welcome to Azeem's Language Lab
+      </h2>
+      <p class="hero-desc">
+        Translate, learn, and explore with powerful animations and modern
+        design.
+      </p>
+    </header>
+    <div id="content">
+      <div id="translator">
+        <h2>English to any languages Translator</h2>
+        <div
+          class="translator-container"
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            width: 100%;
+          "
+        >
+          <div
+            id="lang-controls"
+            class="controls-row"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+            "
+          >
+            <!-- Language selection row: left group (From/Swap/To), right group (Detected) -->
+            <div
+              class="lang-row"
+              style="
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                max-width: 900px;
+                flex-wrap: wrap;
+              "
+            >
+              <div
+                class="lang-left"
+                style="
+                  display: flex;
+                  gap: 10px 14px;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <label for="sourceLang" style="color: #00f2fe">From:</label>
+                <select
+                  id="sourceLang"
+                  style="
+                    width: 200px;
+                    font-size: 1.02rem;
+                    border-radius: 8px;
+                    background: #222;
+                    color: #00f2fe;
+                    border: 2px solid #00f2fe;
+                    box-shadow: 0 0 8px #00f2fe55;
+                  "
+                >
+                  <option value="auto">Auto Detect</option>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="bn">Bengali</option>
+                  <option value="gu">Gujarati</option>
+                  <option value="kn">Kannada</option>
+                  <option value="ml">Malayalam</option>
+                  <option value="mr">Marathi</option>
+                  <option value="pa">Punjabi</option>
+                  <option value="ta">Tamil</option>
+                  <option value="te">Telugu</option>
+                  <option value="ur">Urdu</option>
+                </select>
+                <span style="color: #fff">→</span>
+                <button
+                  id="swapBtn"
+                  title="Swap languages"
+                  style="
+                    padding: 6px 10px;
+                    border: 1.5px solid #00f2fe;
+                    background: #111;
+                    color: #ffd700;
+                    border-radius: 8px;
+                    cursor: pointer;
+                  "
+                >
+                  ⇄ Swap
+                </button>
+                <label for="targetLang" style="color: #00f2fe">To:</label>
+                <select
+                  id="targetLang"
+                  style="
+                    width: 220px;
+                    font-size: 1.08rem;
+                    border-radius: 8px;
+                    background: #222;
+                    color: #00f2fe;
+                    border: 2px solid #00f2fe;
+                    margin-bottom: 10px;
+                    box-shadow: 0 0 8px #00f2fe55;
+                  "
+                >
+                  <option value="hi">Hindi</option>
+                  <option value="bn">Bengali</option>
+                  <option value="gu">Gujarati</option>
+                  <option value="kn">Kannada</option>
+                  <option value="ml">Malayalam</option>
+                  <option value="mr">Marathi</option>
+                  <option value="pa">Punjabi</option>
+                  <option value="ta">Tamil</option>
+                  <option value="te">Telugu</option>
+                  <option value="ur">Urdu</option>
+                </select>
+              </div>
+              <div
+                class="lang-right"
+                style="display: flex; align-items: center; gap: 10px"
+              >
+                <span
+                  id="detectedBadge"
+                  title="Detected language"
+                  style="
+                    display: none;
+                    padding: 4px 8px;
+                    border: 1px solid #00f2fe;
+                    border-radius: 999px;
+                    color: #00f2fe;
+                    opacity: 0.9;
+                  "
+                  >Detected: en</span
+                >
+              </div>
+            </div>
+
+            <!-- Live controls row: Start/Stop, Auto-speak, Rate -->
+            <div
+              id="live-controls"
+              class="controls-row"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px 14px;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+              "
+            >
+              <button
+                id="startLiveBtn"
+                style="
+                  padding: 8px 14px;
+                  border: 2px solid #00f2fe;
+                  background: #222;
+                  color: #00f2fe;
+                  border-radius: 8px;
+                  box-shadow: 0 0 8px #00f2fe55;
+                  cursor: pointer;
+                "
+              >
+                🎤 Start Live
+              </button>
+              <button
+                id="stopLiveBtn"
+                disabled
+                style="
+                  padding: 8px 14px;
+                  border: 2px solid #555;
+                  background: #222;
+                  color: #888;
+                  border-radius: 8px;
+                  cursor: not-allowed;
+                "
+              >
+                ◼ Stop
+              </button>
+              <label
+                for="autoSpeakToggle"
+                style="margin-left: 10px; color: #ffd700"
+                >Auto-speak</label
+              >
+              <input type="checkbox" id="autoSpeakToggle" checked />
+              <label for="ttsRate" style="color: #00f2fe">Rate</label>
+              <input
+                id="ttsRate"
+                type="range"
+                min="0.8"
+                max="1.2"
+                step="0.1"
+                value="1"
+              />
+            </div>
+          </div>
+          <textarea
+            id="inputText"
+            placeholder="Enter English text"
+            rows="6"
+            style="
+              resize: vertical;
+              min-width: 80%;
+              font-size: 20px;
+              border-radius: 12px;
+              background: #222;
+              color: #00f2fe;
+              box-shadow: 0 2px 12px #00f2fe33;
+              margin-bottom: 0;
+              border: 2px solid #00f2fe;
+              padding: 14px 20px;
+            "
+          ></textarea>
+          <div
+            class="input-meta"
+            style="
+              display: flex;
+              gap: 10px;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+              max-width: 900px;
+            "
+          >
+            <small id="charCounter" style="color: #ffd700; opacity: 0.9"
+              >0 / 5000</small
+            >
+            <span
+              id="helpTip"
+              title="Tip: Try Live mode for real-time transcription and translation."
+              style="color: #fff; opacity: 0.8"
+              >💡 Tip</span
+            >
+          </div>
+          <div
+            class="action-row"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <button
+              id="voiceInputBtn"
+              style="
+                padding: 8px 22px;
+                background: #222;
+                color: #00f2fe;
+                border: 2px solid #00f2fe;
+                border-radius: 8px;
+                box-shadow: 0 0 8px #00f2fe55;
+                cursor: pointer;
+              "
+            >
+              🎤 Speak
+            </button>
+            <button id="translateBtn" style="margin: 0; padding: 12px 28px">
+              Translate
+            </button>
+            <button
+              id="speakBtn"
+              style="
+                padding: 8px 22px;
+                background: #222;
+                color: #00f2fe;
+                border: 2px solid #00f2fe;
+                border-radius: 8px;
+                box-shadow: 0 0 8px #00f2fe55;
+                cursor: pointer;
+              "
+            >
+              🔊 Listen
+            </button>
+            <button
+              id="copyBtn"
+              title="Copy translation"
+              style="
+                padding: 8px 14px;
+                border: 2px solid #00f2fe;
+                background: #222;
+                color: #00f2fe;
+                border-radius: 8px;
+                box-shadow: 0 0 8px #00f2fe55;
+                cursor: pointer;
+              "
+            >
+              📋 Copy
+            </button>
+            <button
+              id="clearInputBtn"
+              style="
+                padding: 6px 10px;
+                border: 1.5px solid #00f2fe;
+                background: #111;
+                color: #00f2fe;
+                border-radius: 8px;
+                cursor: pointer;
+              "
+            >
+              Clear input
+            </button>
+            <button
+              id="clearOutputBtn"
+              style="
+                padding: 6px 10px;
+                border: 1.5px solid #00f2fe;
+                background: #111;
+                color: #00f2fe;
+                border-radius: 8px;
+                cursor: pointer;
+              "
+            >
+              Clear output
+            </button>
+          </div>
+          <div
+            id="result"
+            aria-label="Translation result"
+            style="margin-top: 0"
+          >
+            Translation will appear here.
+          </div>
+          <div
+            id="examples"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              justify-content: center;
+              margin-top: 6px;
+            "
+          >
+            <button
+              class="example-chip"
+              data-text="Hello, how are you?"
+              style="
+                padding: 6px 10px;
+                border: 1px solid #ffd700;
+                background: #111;
+                color: #ffd700;
+                border-radius: 999px;
+                cursor: pointer;
+              "
+            >
+              Hello, how are you?
+            </button>
+            <button
+              class="example-chip"
+              data-text="Where is the nearest hospital?"
+              style="
+                padding: 6px 10px;
+                border: 1px solid #ffd700;
+                background: #111;
+                color: #ffd700;
+                border-radius: 999px;
+                cursor: pointer;
+              "
+            >
+              Where is the nearest hospital?
+            </button>
+            <button
+              class="example-chip"
+              data-text="What time does the train arrive?"
+              style="
+                padding: 6px 10px;
+                border: 1px solid #ffd700;
+                background: #111;
+                color: #ffd700;
+                border-radius: 999px;
+                cursor: pointer;
+              "
+            >
+              What time does the train arrive?
+            </button>
+          </div>
+
+          <div
+            class="panels-row"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 14px;
+              justify-content: center;
+              align-items: flex-start;
+              width: 100%;
+              max-width: 900px;
+              margin-top: 10px;
+            "
+          >
+            <div
+              style="
+                flex: 1;
+                min-width: 260px;
+                background: #111;
+                border: 1.5px solid #00f2fe99;
+                border-radius: 12px;
+                box-shadow: 0 0 12px #00f2fe33;
+                padding: 12px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  justify-content: space-between;
+                "
+              >
+                <h3 style="margin: 0; color: #ffd700; font-size: 1.05rem">
+                  Live transcript
+                </h3>
+                <span
+                  id="micDot"
+                  title="Mic status"
+                  style="
+                    display: inline-block;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background: #777;
+                    box-shadow: 0 0 6px #777;
+                  "
+                ></span>
+              </div>
+              <div
+                id="liveTranscript"
+                style="
+                  min-height: 60px;
+                  color: #fff;
+                  opacity: 0.95;
+                  margin-top: 8px;
+                "
+              ></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                min-width: 260px;
+                background: #111;
+                border: 1.5px solid #00f2fe99;
+                border-radius: 12px;
+                box-shadow: 0 0 12px #00f2fe33;
+                padding: 12px;
+              "
+            >
+              <h3 style="margin: 0; color: #ffd700; font-size: 1.05rem">
+                Live translation
+              </h3>
+              <div
+                id="liveTranslation"
+                style="min-height: 60px; color: #00f2fe; margin-top: 8px"
+              ></div>
+            </div>
+            <div
+              class="history-card"
+              style="
+                flex: 1 1 100%;
+                min-width: 260px;
+                background: #0f0f0f;
+                border: 1px solid #00f2fe55;
+                border-radius: 12px;
+                padding: 10px;
+                box-shadow: 0 0 10px #00f2fe22;
+              "
+            >
+              <h3 style="margin: 0; color: #ffd700; font-size: 1.02rem">
+                History
+              </h3>
+              <div
+                id="historyList"
+                style="
+                  margin-top: 6px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 6px;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="features">
+      <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <h3>Instant Translation</h3>
+        <p>Translate English to Hindi instantly and accurately.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Fast & Animated UI</h3>
+        <p>Enjoy a smooth, animated experience powered by GSAP.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <h3>Secure & Free</h3>
+        <p>No login required. Free to use for everyone.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📝</span>
+        <h3>Easy Copy</h3>
+        <p>Copy translated text with a single click for convenience.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎨</span>
+        <h3>Neon Theme</h3>
+        <p>Enjoy a visually stunning neon and dark color palette.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <h3>Mobile Friendly</h3>
+        <p>Fully responsive design for all devices and screen sizes.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔊</span>
+        <h3>Text-to-Speech</h3>
+        <p>Listen to your translated text for better pronunciation.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💡</span>
+        <h3>Language Tips</h3>
+        <p>Get helpful tips to improve your language learning.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <h3>Multi-Language Support</h3>
+        <p>Translate between many languages, not just Hindi.</p>
+      </div>
+    </section>
+    <footer id="footer">
+      <div
+        class="footer-main"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          padding: 18px 0;
+
+          background: #181818;
+
+          border-top: 2px solid #00f2fe;
+          box-shadow: 0 0 18px #00f2fe33;
+        "
+      >
+        <div style="font-size: 1.15rem; color: #00f2fe">
+          Made with <span style="color: #ff6f61">❤</span> by Azeem | Powered by
+          Google Translate
+        </div>
+        <div style="color: #fff; font-size: 1.08rem">
+          Feedback:
+          <a
+            href="mailto:ridahuda03@gmail.com"
+            style="color: #ffd700; text-decoration: underline"
+            >ridahuda03@gmail.com</a
+          >
+        </div>
+        <div style="color: #fff; font-size: 1.08rem">
+          Contact:
+          <a
+            href="tel:+919010030579"
+            style="color: #ffd700; text-decoration: underline"
+            >+91 90100 30579</a
+          >
+        </div>
+        <div style="color: #fff; font-size: 1.08rem">
+          Gmail:
+          <a
+            href="mailto:azeemofficial@gmail.com"
+            style="color: #ffd700; text-decoration: underline"
+            >azeemofficial@gmail.com</a
+          >
+        </div>
+        <div style="color: #00f2fe; font-size: 1.05rem">
+          Follow us:
+          <a
+            href="https://instagram.com/azm.rayyan"
+            target="_blank"
+            style="
+              color: #ffd700;
+              background: #181818;
+              padding: 2px 8px;
+              border-radius: 6px;
+            "
+            >Instagram</a
+          >
+          |
+          <a
+            href="https://wa.me/919010030579"
+            target="_blank"
+            style="
+              color: #ffd700;
+              background: #181818;
+              padding: 2px 8px;
+              border-radius: 6px;
+            "
+            >WhatsApp</a
+          >
+          |
+          <a
+            href="https://www.linkedin.com/in/rayyanazeemsyed"
+            target="_blank"
+            style="
+              color: #ffd700;
+              background: #181818;
+              padding: 2px 8px;
+              border-radius: 6px;
+            "
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>

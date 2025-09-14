@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Contact | G-sap</title>
+  </head>
+  <body>
+    <div id="navbar">
+      <nav aria-label="Main navigation" id="main-nav">
+        <h1 class="main-title animate-in" id="navbar-title">Azeem</h1>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="translator.html">Translator</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <main id="contact-main">
+      <section
+        id="contact-section"
+        style="
+          max-width: 600px;
+          margin: 2rem auto;
+          padding: 2rem;
+          background: #181818;
+          border-radius: 16px;
+          box-shadow: 0 0 18px #00f2fe33;
+        "
+      >
+        <h2 style="color: #00f2fe">Contact Us</h2>
+        <p style="color: #fff; font-size: 1.08rem">
+          Have questions, feedback, or want to collaborate? Reach out to Azeem's
+          Language Lab below.
+        </p>
+        <form
+          id="contact-form"
+          style="display: flex; flex-direction: column; gap: 16px"
+        >
+          <input
+            type="text"
+            placeholder="Your Name"
+            required
+            style="
+              padding: 10px;
+              border-radius: 8px;
+              border: 2px solid #00f2fe;
+              background: #222;
+              color: #00f2fe;
+              font-size: 1rem;
+            "
+          />
+          <input
+            type="email"
+            placeholder="Your Email"
+            required
+            style="
+              padding: 10px;
+              border-radius: 8px;
+              border: 2px solid #00f2fe;
+              background: #222;
+              color: #00f2fe;
+              font-size: 1rem;
+            "
+          />
+          <textarea
+            rows="5"
+            placeholder="Your Message"
+            required
+            style="
+              padding: 10px;
+              border-radius: 8px;
+              border: 2px solid #00f2fe;
+              background: #222;
+              color: #00f2fe;
+              font-size: 1rem;
+            "
+          ></textarea>
+          <button
+            type="submit"
+            style="
+              padding: 12px 28px;
+              background: #222;
+              color: #00f2fe;
+              border: 2px solid #00f2fe;
+              border-radius: 8px;
+              box-shadow: 0 0 8px #00f2fe55;
+              cursor: pointer;
+            "
+          >
+            Send Message
+          </button>
+        </form>
+        <div
+          id="contact-success"
+          style="
+            display: none;
+            color: #00f2fe;
+            margin-top: 12px;
+            font-size: 1.08rem;
+          "
+        >
+          Thank you for contacting us!
+        </div>
+      </section>
+    </main>
+    <footer id="footer">
+      <p>
+        Made with <span style="color: #ff6f61">❤</span> by Azeem | Powered by
+        Google Translate
+      </p>
+    </footer>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="script.js"></script>
+    <script>
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          document.getElementById("contact-success").style.display = "block";
+          this.reset();
+        });
+    </script>
+  </body>
+</html>

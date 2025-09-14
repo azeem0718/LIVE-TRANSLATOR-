@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Translator | G-sap</title>
+  </head>
+  <body>
+    <div id="navbar">
+      <nav aria-label="Main navigation" id="main-nav">
+        <h1 class="main-title animate-in" id="navbar-title">Azeem</h1>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="translator.html">Translator</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <main id="translator-main">
+      <section id="translator">
+        <!-- Language controls split into two sides -->
+        <div
+          id="lang-controls"
+          class="controls-row"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+          "
+        >
+          <div
+            class="lang-row"
+            style="
+              display: flex;
+              gap: 12px;
+              align-items: center;
+              justify-content: space-between;
+              width: 100%;
+              max-width: 900px;
+              flex-wrap: wrap;
+            "
+          >
+            <div
+              class="lang-left"
+              style="
+                display: flex;
+                gap: 10px 14px;
+                align-items: center;
+                flex-wrap: wrap;
+              "
+            >
+              <label for="sourceLang" style="color: #00f2fe">From:</label>
+              <select
+                id="sourceLang"
+                style="
+                  width: 200px;
+                  font-size: 1.02rem;
+                  border-radius: 8px;
+                  background: #222;
+                  color: #00f2fe;
+                  border: 2px solid #00f2fe;
+                  box-shadow: 0 0 8px #00f2fe55;
+                "
+              >
+                <option value="auto">Auto Detect</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="bn">Bengali</option>
+                <option value="gu">Gujarati</option>
+                <option value="kn">Kannada</option>
+                <option value="ml">Malayalam</option>
+                <option value="mr">Marathi</option>
+                <option value="pa">Punjabi</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="ur">Urdu</option>
+              </select>
+              <span style="color: #fff">→</span>
+              <button
+                id="swapBtn"
+                title="Swap languages"
+                style="
+                  padding: 6px 10px;
+                  border: 1.5px solid #00f2fe;
+                  background: #111;
+                  color: #ffd700;
+                  border-radius: 8px;
+                  cursor: pointer;
+                "
+              >
+                ⇄ Swap
+              </button>
+              <label for="targetLang" style="color: #00f2fe">To:</label>
+              <select
+                id="targetLang"
+                style="
+                  width: 220px;
+                  font-size: 1.08rem;
+                  border-radius: 8px;
+                  background: #222;
+                  color: #00f2fe;
+                  border: 2px solid #00f2fe;
+                  margin-bottom: 10px;
+                  box-shadow: 0 0 8px #00f2fe55;
+                "
+              >
+                <option value="hi">Hindi</option>
+                <option value="bn">Bengali</option>
+                <option value="gu">Gujarati</option>
+                <option value="kn">Kannada</option>
+                <option value="ml">Malayalam</option>
+                <option value="mr">Marathi</option>
+                <option value="pa">Punjabi</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="ur">Urdu</option>
+              </select>
+            </div>
+            <div
+              class="lang-right"
+              style="display: flex; align-items: center; gap: 10px"
+            >
+              <span
+                id="detectedBadge"
+                title="Detected language"
+                style="
+                  display: none;
+                  padding: 4px 8px;
+                  border: 1px solid #00f2fe;
+                  border-radius: 999px;
+                  color: #00f2fe;
+                  opacity: 0.9;
+                "
+                >Detected: en</span
+              >
+            </div>
+          </div>
+
+          <!-- Live controls row -->
+          <div
+            id="live-controls"
+            class="controls-row"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px 14px;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+            "
+          >
+            <button
+              id="startLiveBtn"
+              style="
+                padding: 8px 14px;
+                border: 2px solid #00f2fe;
+                background: #222;
+                color: #00f2fe;
+                border-radius: 8px;
+                box-shadow: 0 0 8px #00f2fe55;
+                cursor: pointer;
+              "
+            >
+              🎤 Start Live
+            </button>
+            <button
+              id="stopLiveBtn"
+              disabled
+              style="
+                padding: 8px 14px;
+                border: 2px solid #555;
+                background: #222;
+                color: #888;
+                border-radius: 8px;
+                cursor: not-allowed;
+              "
+            >
+              ◼ Stop
+            </button>
+            <label
+              for="autoSpeakToggle"
+              style="margin-left: 10px; color: #ffd700"
+              >Auto-speak</label
+            >
+            <input type="checkbox" id="autoSpeakToggle" checked />
+            <label for="ttsRate" style="color: #00f2fe">Rate</label>
+            <input
+              id="ttsRate"
+              type="range"
+              min="0.8"
+              max="1.2"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+
+        <!-- Input area -->
+        <textarea
+          id="inputText"
+          placeholder="Enter English text"
+          rows="6"
+          style="
+            resize: vertical;
+            width: 600px;
+            font-size: 20px;
+            border-radius: 12px;
+            background: #222;
+            color: #00f2fe;
+            box-shadow: 0 2px 12px #00f2fe33;
+            margin-bottom: 0;
+            border: 2px solid #00f2fe;
+          "
+        ></textarea>
+        <div
+          class="input-meta"
+          style="
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 900px;
+          "
+        >
+          <small id="charCounter" style="color: #ffd700; opacity: 0.9"
+            >0 / 5000</small
+          >
+          <span
+            id="helpTip"
+            title="Tip: Try Live mode for real-time transcription and translation."
+            style="color: #fff; opacity: 0.8"
+            >💡 Tip</span
+          >
+        </div>
+
+        <!-- Primary actions row -->
+        <div
+          class="action-row"
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <button
+            id="voiceInputBtn"
+            style="
+              padding: 8px 22px;
+              background: #222;
+              color: #00f2fe;
+              border: 2px solid #00f2fe;
+              border-radius: 8px;
+              box-shadow: 0 0 8px #00f2fe55;
+              cursor: pointer;
+            "
+          >
+            🎤 Speak
+          </button>
+          <button id="translateBtn" style="margin: 0; padding: 12px 28px">
+            Translate
+          </button>
+          <button
+            id="speakBtn"
+            style="
+              padding: 8px 22px;
+              background: #222;
+              color: #00f2fe;
+              border: 2px solid #00f2fe;
+              border-radius: 8px;
+              box-shadow: 0 0 8px #00f2fe55;
+              cursor: pointer;
+            "
+          >
+            🔊 Listen
+          </button>
+          <button
+            id="copyBtn"
+            title="Copy translation"
+            style="
+              padding: 8px 14px;
+              border: 2px solid #00f2fe;
+              background: #222;
+              color: #00f2fe;
+              border-radius: 8px;
+              box-shadow: 0 0 8px #00f2fe55;
+              cursor: pointer;
+            "
+          >
+            📋 Copy
+          </button>
+          <button
+            id="clearInputBtn"
+            style="
+              padding: 6px 10px;
+              border: 1.5px solid #00f2fe;
+              background: #111;
+              color: #00f2fe;
+              border-radius: 8px;
+              cursor: pointer;
+            "
+          >
+            Clear input
+          </button>
+          <button
+            id="clearOutputBtn"
+            style="
+              padding: 6px 10px;
+              border: 1.5px solid #00f2fe;
+              background: #111;
+              color: #00f2fe;
+              border-radius: 8px;
+              cursor: pointer;
+            "
+          >
+            Clear output
+          </button>
+        </div>
+
+        <div id="result" aria-label="Translation result" style="margin-top: 0">
+          Translation will appear here.
+        </div>
+
+        <!-- Panels row: transcript, translation, history -->
+        <div
+          class="panels-row"
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 10px;
+          "
+        >
+          <div
+            style="
+              flex: 1;
+              min-width: 260px;
+              background: #111;
+              border: 1.5px solid #00f2fe99;
+              border-radius: 12px;
+              box-shadow: 0 0 12px #00f2fe33;
+              padding: 12px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                justify-content: space-between;
+              "
+            >
+              <h3 style="margin: 0; color: #ffd700; font-size: 1.05rem">
+                Live transcript
+              </h3>
+              <span
+                id="micDot"
+                title="Mic status"
+                style="
+                  display: inline-block;
+                  width: 10px;
+                  height: 10px;
+                  border-radius: 50%;
+                  background: #777;
+                  box-shadow: 0 0 6px #777;
+                "
+              ></span>
+            </div>
+            <div
+              id="liveTranscript"
+              style="
+                min-height: 60px;
+                color: #fff;
+                opacity: 0.95;
+                margin-top: 8px;
+              "
+            ></div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              min-width: 260px;
+              background: #111;
+              border: 1.5px solid #00f2fe99;
+              border-radius: 12px;
+              box-shadow: 0 0 12px #00f2fe33;
+              padding: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #ffd700; font-size: 1.05rem">
+              Live translation
+            </h3>
+            <div
+              id="liveTranslation"
+              style="min-height: 60px; color: #00f2fe; margin-top: 8px"
+            ></div>
+          </div>
+          <div
+            class="history-card"
+            style="
+              flex: 1 1 100%;
+              min-width: 260px;
+              background: #0f0f0f;
+              border: 1px solid #00f2fe55;
+              border-radius: 12px;
+              padding: 10px;
+              box-shadow: 0 0 10px #00f2fe22;
+            "
+          >
+            <h3 style="margin: 0; color: #ffd700; font-size: 1.02rem">
+              History
+            </h3>
+            <div
+              id="historyList"
+              style="
+                margin-top: 6px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+              "
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="footer">
+      <p>
+        Made with <span style="color: #ff6f61">❤</span> by Azeem | Powered by
+        Google Translate
+      </p>
+    </footer>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
